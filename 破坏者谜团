@@ -1,0 +1,36 @@
+-- SummerFarm 脚本（多喝水汉化）
+-- 来源：外网搬运
+
+local function notify(title, text, duration)
+    game.StarterGui:SetCore("SendNotification", {
+        Title = title, 
+        Text = text, 
+        Duration = duration or 5
+    })
+end
+
+-- 汉化：欢迎提示
+notify("mm2自动功能", "脚本已加载成功！祝您游戏愉快！", 8)
+
+local player = game.Players.LocalPlayer
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local workspace = game:GetService("Workspace")
+local runService = game:GetService("RunService")
+
+-- 汉化：自动收集金币
+local function autoCollectCoins()
+    notify("自动收集", "自动捡金币已启动", 5)
+    runService.RenderStepped:Connect(function()
+        for _,v in pairs(workspace:GetChildren()) do
+            if v.Name == "Coin" and v:IsA("Part") then
+                v.CFrame = player.Character.HumanoidRootPart.CFrame
+            end
+        end
+    end)
+end
+
+-- 汉化：自动收集钥匙
+local function autoCollectKeys()
+    notify("自动收钥匙", "自动捡钥匙已启动", 5)
+    runService.RenderStepped:Connect(function()
+        for _,v in pairs(workspace:GetChildren()) 
